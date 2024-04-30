@@ -11,8 +11,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
-
-
 /**
  * Class Usuario
  * 
@@ -24,21 +22,18 @@ use Illuminate\Notifications\Notifiable;
  * @property string $unidad_academica
  * 
  * @property Cargo $cargo
- * @property RespuestaAlumno $respuesta_alumno
+ * @property Collection|Contesto[] $contestos
+ * @property Collection|RespuestaAlumno[] $respuesta_alumnos
  *
  * @package App\Models
  */
 class Usuario extends Authenticatable
 {
 	use HasApiTokens, HasFactory, Notifiable;
-
-
 	protected $table = 'usuario';
 	protected $primaryKey = 'matricula';
 	public $incrementing = false;
 	public $timestamps = false;
-
-	
 
 	protected $casts = [
 		'matricula' => 'int',
@@ -58,15 +53,17 @@ class Usuario extends Authenticatable
 		return $this->belongsTo(Cargo::class, 'rango');
 	}
 
-	public function respuesta_alumno()
+	public function contestos()
 	{
-		return $this->hasOne(RespuestaAlumno::class, 'matricula_alumno');
+		return $this->hasMany(Contesto::class, 'id_alumno');
+	}
+
+	public function respuesta_alumnos()
+	{
+		return $this->hasMany(RespuestaAlumno::class, 'matricula_alumno');
 	}
 	public function getAuthPassword()
     {
         return null;
     }
 }
-
-
-

@@ -14,7 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $matricula_alumno
  * @property int $id_prueba
  * @property int $id_pregunta
- * @property int $id_respuesta_contestada
+ * @property int|null $opcion_id
+ * @property string|null $respuesta_texto
  * @property int $id
  * 
  * @property Usuario $usuario
@@ -31,14 +32,15 @@ class RespuestaAlumno extends Model
 		'matricula_alumno' => 'int',
 		'id_prueba' => 'int',
 		'id_pregunta' => 'int',
-		'id_respuesta_contestada' => 'int'
+		'opcion_id' => 'int'
 	];
 
 	protected $fillable = [
 		'matricula_alumno',
 		'id_prueba',
 		'id_pregunta',
-		'id_respuesta_contestada'
+		'opcion_id',
+		'respuesta_texto'
 	];
 
 	public function usuario()
@@ -46,10 +48,13 @@ class RespuestaAlumno extends Model
 		return $this->belongsTo(Usuario::class, 'matricula_alumno');
 	}
 
+	
 	public function preguntum()
-	{
-		return $this->belongsTo(Preguntum::class, 'id_prueba')
-					->where('pregunta.id_prueba', '=', 'respuesta_alumno.id_prueba')
-					->where('pregunta.id_pregunta', '=', 'respuesta_alumno.id_pregunta');
-	}
+{
+    return $this->belongsTo(Preguntum::class, 'id_pregunta', 'id_pregunta');
+}
+
+
+	
+
 }

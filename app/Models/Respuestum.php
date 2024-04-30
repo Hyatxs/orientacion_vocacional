@@ -42,12 +42,10 @@ class Respuestum extends Model
 		'respuesta_descripcion'
 	];
 
-	
 	public function preguntum()
-{
-    return $this->belongsTo(Preguntum::class, 'id_prueba', 'id_prueba')
-                ->whereColumn('pregunta.id_prueba', 'respuesta.id_prueba')
-                ->whereColumn('pregunta.id_pregunta', 'respuesta.id_pregunta');
-}
-
+	{
+		return $this->belongsTo(Preguntum::class, 'id_prueba', 'id_prueba')
+		->whereColumn('pregunta.id_prueba', 'respuesta.id_prueba')
+		->whereColumn('pregunta.id_pregunta', 'respuesta.id_pregunta');
+	}
 }

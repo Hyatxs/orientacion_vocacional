@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $titulo
  * @property string|null $descripcion
  * 
+ * @property Collection|Contesto[] $contestos
  * @property Interpretacion $interpretacion
  * @property Collection|Preguntum[] $pregunta
  *
@@ -31,6 +32,11 @@ class Prueba extends Model
 		'titulo',
 		'descripcion'
 	];
+
+	public function contestos()
+	{
+		return $this->hasMany(Contesto::class, 'id_prueba');
+	}
 
 	public function interpretacion()
 	{

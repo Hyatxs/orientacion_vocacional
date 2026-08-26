@@ -1,0 +1,72 @@
+/* public/css/admin.css */
+.card-container {
+    background: #dde1e6;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    padding: 2rem;
+    animation: fadeInUp 0.5s ease;
+}
+
+.btn-animated {
+    transition: all 0.3s ease;
+}
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+}
+
+#tabla-alumnos {
+    min-width: 900px; /* o el mínimo necesario para que quepan todas las columnas */
+}
+
+
+.btn-animated:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(25, 135, 84, 0.3);
+}
+
+.nuevo-alumno-box {
+    background-color: #e2e3e5;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+@keyframes fadeInUp {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.table {
+    border: 2px solid #adb5bd;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+    text-align: center;
+    border: 1px solid #adb5bd;
+}
+
+
+.table thead th {
+    background-color: #bcc1c5;
+}
+
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}

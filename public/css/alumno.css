@@ -1,0 +1,201 @@
+:root {
+    --primary-color: #006494;
+    --primary-dark: #002d4a;
+    --primary-light: #e6f2f9;
+    --accent-color: #00a6fb;
+    --gradient-primary: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    --white: #ffffff;
+    --light-gray-1: #f8f9fa;
+    --light-gray-3: #dee2e6;
+    --medium-gray-2: #495057;
+    --radius-md: 12px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Estructura principal */
+.main {
+    min-height: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-gray-1);
+}
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    /* Contenedor más ancho (antes 600px) */
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.welcome-title-container {
+    width: 100%;
+    padding: 2%;
+    background: var(--gradient-primary);
+    color: white;
+    text-align: center;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: var(--shadow-sm);
+
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-title-container h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-title-container p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.welcome-container {
+    background: var(--white);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 2%;
+    width: 100%;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+}
+
+.welcome-message {
+    font-size: 1.3rem;
+    color: var(--medium-gray-2);
+
+}
+
+.user-name {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+/* Botones y enlaces */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+.btn {
+    padding: 1rem 1.8rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    text-decoration: black;
+    display: block;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--white);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    color: black;
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--accent-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    color: black;
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn i {
+    margin-right: 0.7rem;
+}
+
+/* Mensaje para no autenticados */
+.login-message {
+    font-size: 1.2rem;
+    color: var(--medium-gray-2);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.login-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-container {
+        max-width: 95%;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-title-container {
+        padding: 2rem;
+    }
+
+    .welcome-title-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .welcome-container {
+        padding: 2.5rem 2rem;
+    }
+
+    .welcome-message {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main {
+        padding: 1rem;
+    }
+
+    .welcome-title-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-title-container p {
+        font-size: 0.9rem;
+    }
+
+    .welcome-message {
+        font-size: 1rem;
+    }
+
+    .user-name {
+        font-size: 1.1rem;
+    }
+}

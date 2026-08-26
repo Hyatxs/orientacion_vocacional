@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 class Cargo extends Model
 {
 	protected $table = 'cargo';
+	protected $primaryKey = 'id';  // Establecemos la clave primaria
 	public $incrementing = false;
 	public $timestamps = false;
 

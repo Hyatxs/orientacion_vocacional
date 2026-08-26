@@ -1,0 +1,298 @@
+:root {
+    /* Colores principales */
+    --primary-color: #006494;
+    --primary-dark: #002d4a;
+    --primary-light: #e6f2f9;
+    --accent-color: #00a6fb;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --warning-color: #ffc107;
+
+    /* Escala de grises */
+    --white: #ffffff;
+    --light-gray-1: #f8f9fa;
+    --light-gray-2: #e9ecef;
+    --light-gray-3: #dee2e6;
+    --medium-gray-1: #6c757d;
+    --medium-gray-2: #495057;
+    --dark-gray: #212529;
+
+    /* Efectos */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.16);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* Bordes */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+}
+
+/* Estructura base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f5f7fa;
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+/* Contenedor principal */
+.import-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.import-card {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 750px;
+}
+
+/* Encabezado */
+.import-header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.header-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.import-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.import-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Contenedor de archivos y de instrucciones */
+.import-content {
+    gap: 45px;
+    display: flex;
+    padding: 3rem;
+    flex-direction: row; /* siempre fila */
+    justify-content: space-between;
+    flex-wrap: nowrap; /* no ajuste para mantener en fila */
+    overflow-x: auto; /* desplazamiento horizontal si no cabe */
+    overflow-y: hidden;
+    height: 100%;
+}
+
+/* Contenedor de archivos */
+.file-upload-container {
+    flex: 1 1 50%;
+    margin: 1.5rem 0;
+    min-width: 430px;
+    max-width: 60%;
+}
+
+.file-upload-box {
+    border: 2px dashed var(--light-gray-3);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    min-width: 280px;
+    max-width: 100%;
+}
+
+.file-upload-box:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.file-upload-box h4 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.file-types {
+    color: var(--medium-gray-1);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    padding: 0.7rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.file-label:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.file-name-display {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--medium-gray-2);
+    padding: 0.5rem;
+    background: var(--light-gray-1);
+    border-radius: var(--radius-sm);
+}
+
+/* Contenedor de instrucciones */
+.import-instructions {
+    flex: 1 1 40%;
+    padding: 1.5rem;
+    background: var(--light-gray-1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    min-height: 450px;
+
+    min-width: 400px;
+}
+
+/* Títulos instrucciones */
+.import-instructions h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.import-instructions ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.import-instructions li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.template-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.template-link:hover {
+    text-decoration: underline;
+}
+
+/* Botones */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+
+/* Teléfonos (menor a 480px) */
+@media (max-width: 480px) {
+    .import-content {
+        flex-direction: row; /* mantenemos fila */
+        gap: 1rem;
+        padding: 1rem;
+        flex-wrap: nowrap; /* sin salto de línea */
+        overflow-x: auto; /* permitimos scroll horizontal */
+        -webkit-overflow-scrolling: touch; /* smooth scroll en iOS */
+    }
+
+    .file-upload-container {
+        flex: 0 0 auto;
+        width: 65%; /* ancho para contenedor de archivos */
+        min-width: 350px;
+        margin-top: 58px;
+        overflow-x: visible;
+    }
+
+    .import-instructions {
+        flex: 0 0 auto;
+        width: 30%; /* ancho para instrucciones */
+        min-width: 300px;
+        max-height: 500px;
+        margin: 0;
+        padding: 1rem;
+        background: var(--light-gray-1);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .form-actions {
+        flex-direction: row; /* botones en fila */
+    }
+}

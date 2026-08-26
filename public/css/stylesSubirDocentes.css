@@ -1,0 +1,272 @@
+/* Estilos base */
+:root {
+  --primary-color: #006494;       /* Azul para tutores */
+  --primary-dark: #002d4a;        /* Azul oscuro para orientadores */
+  --light-color: #f8f9fa;         /* Fondo claro */
+  --dark-color: #212529;          /* Texto oscuro */
+  --gray-medium: #6c757d;         /* Texto gris */
+  --gray-light: #e9ecef;          /* Bordes claros */
+  --success-color: #4cc9f0;       /* Para mensajes de éxito */
+  --error-color: #f72585;         /* Para mensajes de error */
+  --border-radius: 0.5rem;        /* Radio de bordes */
+  --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.std-container {
+  overflow-x: auto;
+}
+
+/* Estructura principal */
+.import-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+.import-card {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+}
+
+.import-header {
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+  color: white;
+}
+
+.import-header .header-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.import-header h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.import-subtitle {
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Secciones de docentes y orientadores */
+.docente-section,
+.orientador-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+/* Card de formulario */
+.import-type-card {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+.tutor-section .card-header,
+.orientador-section .card-header {
+  background: var(--primary-color);
+}
+
+.card-header {
+  padding: 1.5rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Formulario de importación */
+.file-upload-container {
+  margin-bottom: 1.5rem;
+}
+
+.file-upload-box {
+  border: 2px dashed var(--gray-light);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.file-upload-box:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(67, 97, 238, 0.05);
+}
+
+.upload-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.file-types {
+  color: var(--gray-medium);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-label {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: white;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.file-label:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.file-name-display {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--gray-medium);
+  padding: 0.5rem;
+  background: var(--light-color);
+  border-radius: calc(var(--border-radius) / 2);
+}
+
+/* Instrucciones */
+.instructions-header {
+  padding: 1.5rem;
+  background: var(--light-color);
+  border-bottom: 1px solid var(--gray-light);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+
+.instructions-header i {
+  color: var(--primary-color);
+}
+
+.instructions-content {
+  padding: 1.5rem;
+}
+
+.instructions-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.instructions-content li {
+  margin-bottom: 1rem;
+  padding-left: 1.8rem;
+  position: relative;
+}
+
+.instructions-content li:before {
+  content: "•";
+  color: var(--primary-color);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.orientador-section .instructions-content li:before {
+  color: var(--primary-dark);
+}
+
+.instructions-content strong {
+  color: var(--dark-color);
+}
+
+/* Tabla de ejemplo */
+.example-table {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.example-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.example-table th {
+  background-color: var(--light-color);
+  color: var(--dark-color);
+  font-weight: 500;
+}
+
+.example-table th,
+.example-table td {
+  padding: 0.75rem;
+  border: 1px solid var(--gray-light);
+  text-align: left;
+}
+
+/* Botones */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+  background: var(--gray-light);
+  color: var(--dark-color);
+}
+
+.btn-secondary:hover {
+  background: #dee2e6;
+  transform: translateY(-2px);
+}
+
+/* Botón de volver */
+.bottom-actions {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--gray-light);
+}

@@ -1,0 +1,247 @@
+:root {
+    /* Colores */
+    --primary-dark: #002d4a;
+    --primary-color: #006494;
+    --primary-light: #e6f2f9;
+    --accent-color: #00a6fb;
+    --error-color: #dc3545;
+    --text-dark: #212529;
+    --text-medium: #495057;
+    --text-light: #f8f9fa;
+    --bg-white: #ffffff;
+    /* --border-color: #000000; Color negro para los bordes */
+
+    /* Estilos */
+    --border-radius: 12px;
+    --shadow-sm:  0 2px 8px rgb(51 50 50 / 85%);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+/* Estructura principal */
+.admin-wrapper {
+    min-height: 100vh;
+    background: #f6f6f6;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.admin-container {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+
+}
+/* Encabezado */
+.admin-header {
+    padding: 1rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border-color); /* Borde negro inferior */
+}
+
+.admin-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.admin-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Filas separadas */
+.top-row, .bottom-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1rem 1rem;
+}
+
+.bottom-row {
+    padding-top: 0;
+}
+
+/* Estilos de tarjetas con borde negro y gradiente superior */
+.dashboard-card {
+    position: relative;
+    background: #f2f2f2;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    overflow: hidden;
+    border: 2px solid var(--border-color); /* Borde negro */
+    width: 100%;
+    max-width: 350px;
+}
+
+/* Borde superior con gradiente usando pseudoelemento */
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    z-index: 1;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem auto 1rem;
+    color: var(--text-light);
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    box-shadow: var(--shadow-sm);
+
+}
+
+.card-content {
+    position: relative; /* Para asegurar que esté sobre el pseudoelemento */
+    z-index: 2;
+    padding: 0 1.5rem 1.5rem;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--primary-dark);
+}
+
+.card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    color: var(--primary-dark);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card-description {
+    color: var(--text-medium);
+    margin: 0.5rem 0 1rem;
+}
+
+.card-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: auto;
+    padding-top: 1rem;
+    transition: var(--transition);
+}
+
+.card-action:hover {
+    color: var(--primary-dark);
+    gap: 0.75rem;
+}
+
+/* Tarjeta de logout especial */
+.card-logout::before {
+    background: linear-gradient(135deg, var(--error-color), #c82333);
+}
+
+.card-logout .card-icon {
+    background: linear-gradient(135deg, var(--error-color), #c82333);
+    border: 2px solid var(--border-color); /* Borde negro para el icono de logout */
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: var(--error-color);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    margin-top: 1rem;
+    transition: var(--transition);
+}
+
+.logout-btn:hover {
+    color: #c82333;
+    gap: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .top-row, .bottom-row {
+        justify-content: space-around;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-wrapper {
+        padding: 1rem;
+    }
+
+    .admin-title {
+        font-size: 1.8rem;
+    }
+
+    .top-row, .bottom-row {
+        padding: 1rem;
+    }
+
+    .dashboard-card {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header {
+        padding: 1.5rem;
+    }
+
+    .admin-title {
+        font-size: 1.6rem;
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .card-value {
+        font-size: 2rem;
+    }
+}

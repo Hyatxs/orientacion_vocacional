@@ -1,0 +1,245 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Times New Roman", serif;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #002d4a;
+    padding: 20px 2%;
+}
+
+/* Porcentaje fijo para tres columnas */
+.navbar-left {
+    width: 20%;
+}
+
+.navbar-center {
+    width: 60%;
+    text-align: center;
+}
+
+.navbar-right {
+    width: 20%;
+    text-align: right;
+}
+
+/* Logo */
+.logo-container img {
+    height: auto;
+    max-width: 55%;
+}
+
+/* Texto centrado */
+.navbar-center b {
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Estilos para las opciones del menú (a la derecha) */
+.navbar-right {
+    display: flex;
+    gap: 20px;
+    transition: all 0.3s ease;
+    justify-content: flex-end; /* Asegura que el menú siempre esté a la derecha */
+}
+
+/* Estilos para los elementos del dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    color: white;
+    font-size: 16px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 0;
+}
+
+.dropdown-toggle:hover {
+    background-color: #004d73;
+    border-radius: 4px;
+}
+
+/* Dropdown horizontal */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #004d73;
+    min-width: 100%;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    border-right: 1px solid #006699;
+    display: block;
+}
+
+.dropdown-content a:last-child {
+    border-right: none;
+}
+
+.dropdown-content a:hover {
+    background-color: #006699;
+}
+
+.dropdown:hover .dropdown-content {
+    display: flex;
+}
+
+/* Estilos para el menú responsive */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    order: 1;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+
+/* Contenido principal */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #002d4a;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 0px 2%;
+    text-align: left;
+}
+
+/* 20% - 50% - 30% igual que el header */
+.footer-left {
+    width: 20%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.footer-center {
+    width: 50%;
+    text-align: center;
+}
+
+.footer-right {
+    width: 30%;
+    text-align: left;
+}
+
+
+.footer-image {
+    max-width: 81px;
+    height: auto;
+}
+
+/* Enlaces del footer */
+.footer-center a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-center a:hover {
+    text-decoration: underline;
+}
+
+
+/* Responsive: en pantallas pequeñas, columnas en bloque */
+@media (max-width: 768px) {
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .navbar-left,
+    .navbar-center,
+    .navbar-right {
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    /* FOOTER */
+    .footer {
+        flex-direction: column;
+        align-items: flex-start; /* cambia a center si prefieres */
+        padding: 20px 5%;
+        text-align: center;
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .footer-left {
+        justify-content: center; /* cambia a center si quieres el logo centrado */
+    }
+
+    .footer-left img {
+        margin: 0;
+        max-width: 100px;
+
+    }
+
+    .footer-center,
+    .footer-right {
+        text-align: center;
+    }
+
+
+    /* Si quieres TODO centrado, cambia lo anterior a:
+    .footer {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        text-align: center;
+        justify-content: center;
+    }
+    .footer-left img {
+        margin: 0 auto;
+    }
+    */
+}
+

@@ -1,0 +1,79 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Notifications\Notifiable;
+
+/**
+ * Class Usuario
+ * 
+ * @property string $matricula
+ * @property string $correo
+ * @property string $nombre
+ * @property int $rango
+ * @property string $bloque
+ * @property string $unidad_academica
+ * @property string $seccion
+ * 
+ * @property Cargo $cargo
+ * @property Collection|Contesto[] $contestos
+ * @property Collection|RespuestaAlumno[] $respuesta_alumnos
+ *
+ * @package App\Models
+ */
+class Usuario extends Authenticatable
+{
+	use HasApiTokens, HasFactory, Notifiable;
+
+
+	protected $table = 'usuario';
+	protected $primaryKey = 'matricula';
+	public $incrementing = false;
+	public $timestamps = false;
+
+	protected $casts = [
+		'rango' => 'int'
+	];
+
+	protected $fillable = [
+		'matricula',
+		'correo',
+		'nombre',
+		'rango',
+		'bloque',
+		'unidad_academica',
+		'seccion'
+	];
+
+	public function cargo()
+	{
+		return $this->belongsTo(Cargo::class, 'rango');
+	}
+
+	public function contesto()
+	{
+		return $this->hasMany(Contesto::class, 'id_alumno');
+	}
+
+	public function respuesta_alumnos()
+	{
+		return $this->hasOne(RespuestaAlumno::class, 'matricula_alumno');
+	}
+	public function getAuthPassword()
+    {
+        return null;
+    }
+	
+
+	public function isAdmin()
+    {
+        return $this->rango === 1; // Ajusta este valor según tu lógica de roles
+    }
+}

@@ -1,0 +1,290 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Times New Roman", serif;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos generales del navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #002d4a;
+    padding: 20px 20px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+/* Asegurar que el texto se mantenga en la izquierda */
+.navbar-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Estilos para el texto del lado izquierdo */
+.navbar-left a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.navbar-left p {
+    color: #fff;
+    font-size: 1.2rem;
+    margin: 0;
+    padding: 0 10px;
+    white-space: normal;
+}
+
+/* Estilos para las opciones del menú (a la derecha) */
+.navbar-right {
+    display: flex;
+    gap: 20px;
+    transition: all 0.3s ease;
+    justify-content: flex-end; /* Asegura que el menú siempre esté a la derecha */
+}
+
+/* Estilos para los elementos del dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    color: white;
+    font-size: 16px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 0;
+}
+
+.dropdown-toggle:hover {
+    background-color: #004d73;
+    border-radius: 4px;
+}
+
+/* Dropdown horizontal */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #004d73;
+    min-width: 100%;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    border-right: 1px solid #006699;
+    display: block;
+}
+
+.dropdown-content a:last-child {
+    border-right: none;
+}
+
+.dropdown-content a:hover {
+    background-color: #006699;
+}
+
+.dropdown:hover .dropdown-content {
+    display: flex;
+}
+
+/* Estilos para el menú responsive */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    order: 1;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+/* Contenedor principal del contenido */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Estilos generales del footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: normal;
+    background-color: #002d4a;
+    font-size: 14px;
+    color: white;
+    font-family: Arial, sans-serif;
+    flex-shrink: 0;
+}
+
+.footer-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.footer-image {
+    margin-left: 95px;
+    max-width: 81px;
+    height: auto;
+}
+
+.footer-center {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.footer-center a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-center a:hover {
+    text-decoration: underline;
+}
+
+.footer-right {
+    flex: 1;
+    text-align: left;
+}
+
+/* Media queries para pantallas pequeñas */
+@media (max-width: 992px) {
+    .dropdown-content {
+        min-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px;
+    }
+
+    /* Menú derecho oculto por defecto en móvil */
+    .navbar-right {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0; /* Alinea el menú a la izquierda */
+        width: 100%; /* El menú ocupa todo el ancho */
+        height: 100%; /* El menú ocupa toda la altura de la pantalla */
+        background-color: rgba(0, 45, 74, 0.95); /* Fondo oscuro */
+        padding-top: 60px; /* Espaciado para que no se solape con el top */
+        z-index: 1000;
+        gap: 0;
+        justify-content: center; /* Centra las opciones verticalmente */
+        text-align: center; /* Centra las opciones de texto */
+        overflow-y: auto; /* Asegura que el contenido sea desplazable si es necesario */
+    }
+
+    /* Mostrar navbar-right cuando se active */
+    .navbar-right.active {
+        display: flex;
+    }
+
+    /* Estilo para las barras del menú hamburguesa */
+    .menu-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Ajustes para las opciones del menú */
+    .dropdown {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-toggle {
+        width: 100%;
+        padding: 15px 20px;
+    }
+
+    .dropdown-toggle::after {
+        content: " ▼";
+        font-size: 0.8em;
+    }
+
+    .dropdown-content {
+        position: static;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 0;
+        padding: 0;
+        display: none;
+    }
+
+    .dropdown-content a {
+        border-right: none;
+        border-bottom: 1px solid #006699;
+        text-align: center;
+        padding: 15px;
+    }
+
+    /* Mostrar el contenido del dropdown cuando se hace hover o clic */
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+        display: flex;
+    }
+
+    /* Ajuste para el pie de página en móvil */
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 20px;
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        flex: none;
+        width: 100%;
+        margin-bottom: 20px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-left {
+        justify-content: center;
+    }
+
+    .footer-image {
+        margin: 0 auto;
+    }
+}

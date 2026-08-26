@@ -22,14 +22,14 @@ class PruebaTableSeeder extends Seeder
             0 => 
             array (
                 'id_prueba' => 1,
-                'titulo' => 'hola mundo',
-                'descripcion' => 'prueba ejemplo',
+                'titulo' => 'Programa de tutorias',
+                'descripcion' => NULL,
             ),
             1 => 
             array (
                 'id_prueba' => 2,
-                'titulo' => 'encuesta larga',
-                'descripcion' => 'Segunda',
+                'titulo' => 'Diagnostico APOEd',
+                'descripcion' => NULL,
             ),
         ));
         

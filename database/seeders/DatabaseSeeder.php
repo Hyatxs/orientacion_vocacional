@@ -23,5 +23,13 @@ class DatabaseSeeder extends Seeder
         $this->call(PruebaTableSeeder::class);
         $this->call(PreguntaTableSeeder::class);
         $this->call(RespuestaTableSeeder::class);
+        $this->call(ContestoTableSeeder::class);
+        $this->call(InterpretacionTableSeeder::class);
+        $this->call(MigrationsTableSeeder::class);
+        $this->call(OrientadoresTableSeeder::class);
+        $this->call(PersonalAccessTokensTableSeeder::class);
+        $this->call(PreguntaAdicionalTableSeeder::class);
+        $this->call(RespuestaAdicionalTableSeeder::class);
+        $this->call(RespuestaAlumnoTableSeeder::class);
     }
 }

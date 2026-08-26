@@ -1,0 +1,293 @@
+/* stylesConfirmarEncuesta.css */
+:root {
+    /* Colores principales */
+    --primary-color: #006494;
+    --primary-dark: #002d4a;
+    --primary-light: #e6f2f9;
+    --accent-color: #00a6fb;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --edit-color: #ffc107;
+    --export-color: #27ae60;
+    --progress-color: #ff7e00;
+
+    /* Escala de grises */
+    --white: #ffffff;
+    --light-gray-1: #f8f9fa;
+    --light-gray-2: #e9ecef;
+    --light-gray-3: #dee2e6;
+    --medium-gray-1: #6c757d;
+    --medium-gray-2: #495057;
+    --dark-gray: #212529;
+
+    /* Efectos */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.16);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* Bordes */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+}
+
+/* Estructura principal */
+.preview-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Encabezado */
+.preview-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--light-gray-3);
+}
+
+.preview-title h1 {
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.btn-back {
+    padding: 0.5rem 1rem;
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.btn-back:hover {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+/* Secciones */
+.preview-section {
+    margin-bottom: 2.5rem;
+}
+
+.section-header {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: var(--white);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.section-content {
+    padding: 1.5rem;
+    border: 1px solid var(--light-gray-3);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: var(--light-gray-1);
+}
+
+/* Lista de preguntas */
+.questions-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.question-item {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--primary-color);
+}
+
+.question-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.question-text {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+    font-weight: 500;
+}
+
+/* Badges */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.question-type.badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.question-area {
+    color: var(--medium-gray-2);
+}
+
+/* Respuestas */
+.answers-list {
+    list-style-type: none;
+    padding-left: 1rem;
+    margin-top: 1rem;
+}
+
+.answer-item {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    background: var(--white);
+    border: 1px solid var(--light-gray-3);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+}
+
+.answer-text {
+    color: var(--medium-gray-2);
+}
+
+.answer-value {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Preguntas adicionales */
+.additional-questions {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent-color);
+}
+
+.additional-question {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: rgba(0, 166, 251, 0.05);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0, 166, 251, 0.1);
+}
+
+.additional-header {
+    margin-bottom: 0.5rem;
+    color: var(--medium-gray-2);
+    font-size: 0.9rem;
+}
+
+/* Tablas */
+.table-responsive {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.preview-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.preview-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--light-gray-3);
+    background: var(--white);
+}
+
+.preview-table tr:hover td {
+    background: var(--light-gray-1);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.no-data {
+    padding: 1rem;
+    background: var(--light-gray-1);
+    border-radius: var(--radius-sm);
+    color: var(--medium-gray-2);
+    text-align: center;
+}
+
+/* Formulario de confirmación */
+.confirm-form {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--light-gray-3);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-confirm {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-confirm:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .preview-container {
+        padding: 1rem;
+    }
+
+    .preview-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .question-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .answer-item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .section-content {
+        padding: 1rem;
+    }
+}

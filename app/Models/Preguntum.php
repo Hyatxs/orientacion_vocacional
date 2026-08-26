@@ -15,11 +15,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id_prueba
  * @property int $id_pregunta
  * @property string $pregunta_descripcion
- * @property int $tipo
+ * @property string $tipo
+ * @property int|null $id_area
  * 
+ * @property Area|null $area
  * @property Prueba $prueba
- * @property Respuestum $respuestum
- * @property RespuestaAlumno $respuesta_alumnos
+ * @property Collection|PreguntaAdicional[] $pregunta_adicionals
+ * @property Collection|Respuestum[] $respuesta
+ * @property Collection|RespuestaAlumno[] $respuesta_alumnos
  *
  * @package App\Models
  */
@@ -32,26 +35,46 @@ class Preguntum extends Model
 	protected $casts = [
 		'id_prueba' => 'int',
 		'id_pregunta' => 'int',
-		'tipo' => 'int'
+		'id_area' => 'int'
 	];
 
 	protected $fillable = [
+		'id_prueba', // Añadimos id_prueba como fillable
+        'id_pregunta', // Añadimos id_pregunta como fillable
 		'pregunta_descripcion',
-		'tipo'
+		'tipo',
+		'id_area'
 	];
+
+	public function area()
+	{
+		return $this->belongsTo(Area::class, 'id_area');
+	}
 
 	public function prueba()
 	{
 		return $this->belongsTo(Prueba::class, 'id_prueba');
 	}
 
-	public function respuestum()
+	public function pregunta_adicionals()
 	{
-		return $this->hasOne(Respuestum::class, 'id_prueba');
+		return $this->hasMany(PreguntaAdicional::class, 'id_prueba');
+	}
+
+	public function respuesta()
+	{
+		return $this->hasMany(Respuestum::class, 'id_prueba');
 	}
 
 	public function respuesta_alumnos()
 	{
-		return $this->hasOne(RespuestaAlumno::class, 'id_prueba');
+		return $this->hasMany(RespuestaAlumno::class, 'id_prueba');
 	}
+
+
+	public function respuestas()
+{
+    return $this->hasMany(\App\Models\Respuestum::class, 'id_pregunta', 'id_pregunta');
+}
+
 }
